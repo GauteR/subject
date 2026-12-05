@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Clear auto-filled subject after mail is sent or the mailbox is closed
 
+## [1.0.1] - 2026-12-05
+
+### Changed
+
+- Update CHANGELOG.md
+- Fix subject refresh and read typed money (#1)
+
+### Fixed
+
+- clear auto-filled subject after mail is sent or closed (#2)
+
 ## [1.0.0] - 2026-11-19
 
 ### Changed
