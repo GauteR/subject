@@ -104,6 +104,17 @@ local function RefreshSoon(reason)
   end
 end
 
+-- After a send or close, blank the subject box if it still holds our auto subject.
+local function ClearAutoSubject(reason)
+  local box = SendMailSubjectEditBox
+  if box and lastAutoSubject and box:GetText() == lastAutoSubject then
+    Debug("clearing auto subject (" .. reason .. ")")
+    applying = true
+    box:SetText("")
+    applying = false
+  end
+end
+
 local function HookMailFrame()
   if hooksecurefunc and type(SendMailFrame_Update) == "function" then
     hooksecurefunc("SendMailFrame_Update", function() RefreshSoon("SendMailFrame_Update") end)
@@ -148,7 +159,16 @@ frame:SetScript("OnEvent", function(_, event)
   elseif event == "MAIL_SEND_INFO_UPDATE" then
     RefreshSoon(event)
   else
-    -- Sent or closed: forget the auto subject so the next mail starts clean.
-    lastAutoSubject = nil
+    -- Sent or closed: clear our auto subject so the next mail starts clean.
+    -- Blizzard's own reset may run after this handler, so check again next frame.
+    ClearAutoSubject(event)
+    if C_Timer and C_Timer.After then
+      C_Timer.After(0, function()
+        ClearAutoSubject(event .. "+0")
+        lastAutoSubject = nil
+      end)
+    else
+      lastAutoSubject = nil
+    end
   end
 end)
