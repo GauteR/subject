@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Clear auto-filled subject after mail is sent or the mailbox is closed
 
+## [1.0.2] - 2026-12-23
+
+### Changed
+
+- bump version to 1.0.2
+- sync agent skills and rules
+- rewrite README in plain language and align with code
+
 ## [1.0.1] - 2026-12-05
 
 ### Changed
